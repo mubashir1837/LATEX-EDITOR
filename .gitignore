@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.out
+*.run.xml
+*.synctex.gz

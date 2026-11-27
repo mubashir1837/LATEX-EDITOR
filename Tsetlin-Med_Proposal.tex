@@ -1,0 +1,434 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.78in,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
+\DeclareLanguageMapping{english}{english-apa}
+\addbibresource{Tsetlin-Med_Proposal.bib}
+
+\usetikzlibrary{arrows.meta,positioning,fit}
+
+\definecolor{navy}{HTML}{14324A}
+\definecolor{teal}{HTML}{087E8B}
+\definecolor{gold}{HTML}{C49A3A}
+\definecolor{pale}{HTML}{EAF3F5}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=navy,
+  urlcolor=teal,
+  pdftitle={Tsetlin-Med: A Propositional-Logic Hardware Accelerator for Explainable Sepsis-Risk Demonstration},
+  pdfauthor={Mubashir Ali}
+}
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setstretch{1.08}
+\raggedbottom
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=1pt,topsep=3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{15pt}
+
+\titleformat{\section}
+  {\normalfont\bfseries\centering\color{navy}}
+  {}{0pt}{}
+\titleformat{\subsection}
+  {\normalfont\bfseries\color{navy}}
+  {}{0pt}{}
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\itshape}
+  {}{0pt}{}
+\titlespacing*{\section}{0pt}{1.0em}{0.35em}
+\titlespacing*{\subsection}{0pt}{0.75em}{0.2em}
+\titlespacing*{\subsubsection}{0pt}{0.6em}{0.15em}
+
+\captionsetup{font=small,labelfont=bf,textfont=it,justification=raggedright,singlelinecheck=false,skip=4pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\columnsep}{0.27in}
+\setlength{\columnseprule}{0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% APA-style student title page
+\thispagestyle{empty}
+\begin{spacing}{1}
+\vspace*{0.30in}
+\begin{center}
+\includegraphics[width=1.38in,height=1.38in,keepaspectratio]{Navy Arabic Calligraphy Sunburst Seal.png}\\[0.14in]
+{\Large\bfseries\color{navy} IQRA UNIVERSITY}\\[0.05in]
+{\normalsize\color{navy} Chak Shahzad Campus, Islamabad}\\[0.04in]
+{\small\color{teal} Department of Computing and Technology}\\[0.20in]
+{\color{gold}\rule{0.62\textwidth}{1pt}}\\[0.22in]
+{\Large\bfseries\color{navy} Tsetlin-Med}\\[0.10in]
+{\large\bfseries A Propositional-Logic Hardware Accelerator for\\
+Explainable Sepsis-Risk Demonstration}\\[0.18in]
+{\color{teal}\rule{0.30\textwidth}{0.7pt}}\\[0.18in]
+{\normalsize\bfseries\color{navy} SEMESTER PROJECT PROPOSAL}\\[0.11in]
+{\normalsize\bfseries Digital Logic Design}\\[0.04in]
+{\small Bachelor of Science in Artificial Intelligence}\\[0.24in]
+{\small\color{teal} Submitted by}\\[0.02in]
+{\normalsize\bfseries Mubashir Ali}\\[0.09in]
+{\small\color{teal} Student ID}\\[0.02in]
+{\normalsize\bfseries 052-26-128218}\\[0.09in]
+{\small\color{teal} Submitted to}\\[0.02in]
+{\normalsize\bfseries Sir Fahad Suleman}\\[0.09in]
+{\small\color{teal} Submission date}\\[0.02in]
+{\normalsize\bfseries 27 November 2026}
+\end{center}
+\end{spacing}
+\newpage
+
+\twocolumn[
+\begin{@twocolumnfalse}
+\begin{center}
+{\Large\bfseries\color{navy} Tsetlin-Med: A Propositional-Logic Hardware Accelerator for Explainable Sepsis-Risk Demonstration}\\\vspace{0.4em}
+{\normalsize Mubashir Ali}\\
+{\small Department of Computing and Technology, Iqra University, Chak Shahzad Campus, Islamabad}\\
+{\small Digital Logic Design, Bachelor of Science in Artificial Intelligence}
+\end{center}
+\begin{abstract}
+This proposal shows a complete software-to-hardware workflow for a compact, interpretable Tsetlin Machine (TM) demonstrator. A TM will be trained in Python on a documented binary representation of selected physiological measurements, with the PhysioNet/Computing in Cardiology 2019 dataset used only if access requirements can be met. The fitted model's actual clauses and voting behavior will be inspected, exported, and mapped to a small gate-level network. A simulator and, if feasible, a breadboard implementation will be checked against a software reference using exhaustive tests over the reduced input space and data-level test vectors. The evaluation will report classification measures, clause and gate counts, implementation delay, and observed limitations without claiming clinical validity. Since sepsis is a complex clinical condition, the prototype is strictly educational, will not connect to patients or medical devices, and will not produce clinical recommendations. If the research dataset cannot be accessed, a clearly labeled synthetic dataset will support circuit verification only. The expected contribution is a reproducible account of how model representation, circuit complexity, and implementation correctness interact in a course-scale AI and digital-logic project.
+\end{abstract}
+\vspace{0.4em}
+\noindent\textit{Keywords:} Tsetlin Machine, propositional logic, digital logic design, explainable AI, hardware mapping, sepsis prediction
+\end{@twocolumnfalse}
+]
+
+\section{Introduction}
+Artificial intelligence is increasingly used to analyze complex data, but many widely used predictive models are computationally demanding and difficult to inspect. This creates a useful design question for a Digital Logic Design course: can a model whose decisions are represented as Boolean logic be translated into a small, testable circuit without losing the traceability of its decision rules?
+
+The Tsetlin Machine is a pattern-recognition approach that represents learned patterns as propositional clauses. A collection of learning automata selects input literals, such as a feature or its negation, and combines them into logical expressions. This gives a trained model a rule-like representation that can be examined and implemented using digital logic primitives \parencite{granmo2018}. Later work has explored variations of the model, including integer-weighted clauses, while retaining a focus on inspectable logical patterns \parencite{abeyrathna2021}.
+
+This project will apply that representation to an educational early-warning demonstration using physiological measurements associated with sepsis prediction. Sepsis is a serious clinical condition with formal consensus definitions; it cannot be identified responsibly by a few hand-selected vital-sign thresholds alone \parencite{singer2016}. The PhysioNet/Computing in Cardiology Challenge 2019 provides a research dataset and a common context for studying sepsis prediction from ICU records \parencite{reyna2020}. The proposed system will use the data to study a classification and circuit-mapping problem, not to diagnose patients.
+
+The work is motivated by the close relationship between Boolean clauses and combinational logic. Rather than claim that a general-purpose clinical AI system has been built, the project will demonstrate the complete educational workflow: prepare binary features, train a TM, inspect and export a small model, implement the exported decision logic, and verify that the hardware and software agree. This scope aligns the AI component with the course’s emphasis on Boolean algebra, combinational circuits, arithmetic circuits, and finite-state machines.
+
+\subsection{Motivation}
+This project is motivated by a co-design question that is both practical and educational. Digital circuits execute Boolean operations in parallel and with predictable propagation behavior, while data-driven learning can discover useful combinations of input conditions that may not be obvious in advance. A TM offers a model representation that makes the connection between these two domains explicit. Its clauses can be inspected as logical expressions and then evaluated by a combinational network. The proposed implementation therefore allows the same decision to be examined at three levels: as a trained classifier, as a set of readable clauses, and as a circuit with observable signals.
+
+The project also provides a way to study the difference between predictive correctness and implementation correctness. A classifier may perform poorly on a dataset even if it is implemented perfectly, and a good software model may be translated incorrectly into hardware. Measuring both outcomes separately is an important engineering discipline. This proposal treats the software model as the reference for functional equivalence and treats predictive scores as empirical observations on a defined dataset split.
+
+\subsection{Purpose and scope}
+The primary purpose is to evaluate the feasibility and practical limitations of mapping a trained, interpretable classifier to a small digital circuit. Its hardware target is a laboratory prototype, first in a logic simulator and then on a breadboard if the available time, components, and laboratory access permit. The initial prototype will accept controlled digital feature inputs rather than connect to medical sensors or real-time patient-monitoring equipment.
+
+The system boundary begins with prepared, labeled records or generated test vectors and ends with a binary output and optional clause indicators. Physiological acquisition, patient identity management, alarm escalation, clinical workflow integration, and medical-device certification are outside scope. The project will use a publicly documented research dataset only if permitted access is obtained. Otherwise, a synthetic dataset will be used to exercise the software and circuit workflow, with no claims about real-world clinical data.
+
+\section{Problem Statement}
+Clinical prediction is challenging because physiological data are noisy, incomplete, and dependent on patient context. Sepsis definitions rely on clinical assessment and organ dysfunction, and sepsis-prediction challenges emphasize careful labels, timing, and evaluation rather than a single universal threshold rule \parencite{singer2016,reyna2020}. At the same time, translating a data-trained model into a transparent, low-complexity digital circuit introduces its own engineering constraints: the model must be representable with a feasible number of gates, missing measurements must be handled consistently, and the circuit output must be verified against a software reference.
+
+For a course-scale prototype, the central problem is therefore not to create a diagnostic device. It is to determine whether a modest TM trained on a clearly defined binary-feature task can be exported into a gate-level implementation and verified reliably. The project must also document the trade-offs among predictive performance, clause interpretability, circuit size, and delay without implying that laboratory results establish clinical usefulness.
+
+The engineering challenge has several connected parts. First, continuous measurements must be converted into a finite set of Boolean features without hiding assumptions about units, cutoffs, or missing values. Second, the model's clause polarity and vote calculation must be faithfully recovered from the trained implementation. Third, the selected model must fit a small enough logic budget to make a classroom circuit practical. Finally, tests must distinguish errors in feature encoding, model export, logic implementation, clocking, and display behavior. A useful proposal must specify these boundaries in advance rather than equate a plausible schematic with a validated result.
+
+\subsection{Project questions}
+\begin{enumerate}
+  \item Can a TM be trained on a documented binary representation of selected ICU measurements and produce a compact set of clauses suitable for a course-scale circuit?
+  \item Can the exported clause and vote logic produce the same classification as the software model for all test vectors in the selected evaluation set?
+  \item What accuracy-related measures, logic-resource estimates, and propagation-delay observations can be obtained from the simulation and, if completed, the physical prototype?
+\end{enumerate}
+
+\section{Objectives}
+The project will pursue the following measurable objectives:
+\begin{enumerate}
+  \item Define and document a small binary feature representation for selected physiological measurements, including units, encoding cutoffs, and a consistent missing-data policy.
+  \item Train and evaluate a TM in Python using patient-separated development and test data when the PhysioNet dataset is accessible; otherwise, use a clearly labeled synthetic dataset for the proof of concept.
+  \item Export the fitted model's selected clauses and implement the chosen clause-evaluation and voting logic using Boolean gates and, where useful, standard combinational ICs.
+  \item Verify software-to-circuit equivalence across the complete input space for the reduced demonstrator and across the held-out records or generated test vectors used in evaluation.
+  \item Report model measures, circuit complexity, observed or simulated delay, limitations, and reproducible evidence without making clinical-performance claims.
+\end{enumerate}
+
+\section{Literature Review and Design Rationale}
+\subsection{Tsetlin Machines and rule-based representation}
+The original TM formulation describes pattern recognition through propositional formulas learned by interacting Tsetlin automata \parencite{granmo2018}. Unlike a conventional weighted neural-network layer, a clause can be read as a conjunction of selected literals, and a classifier combines clause outputs to form a prediction. This structure provides a direct conceptual connection to AND, OR, and NOT gates. It does not mean that every trained model will be small or automatically optimal for a particular chip: clause count, feature count, and model parameters affect both predictive behavior and hardware cost.
+
+Extensions such as integer-weighted clauses illustrate that the family of models can represent richer voting behavior while preserving an explicit clause structure \parencite{abeyrathna2021}. For this project, the model will be deliberately constrained to a small configuration selected after initial experiments. The selected clauses will be recorded from the fitted model; example rules will not be presented as learned results before training has actually been conducted.
+
+\subsection{Interpretability and high-stakes prediction}
+An explicit logical explanation is useful for inspection, but interpretability alone does not establish that a model is fair, calibrated, clinically valid, or safe. In high-stakes domains, the choice and validation of the model matter at least as much as the form of its explanation \parencite{rudin2019}. Accordingly, Tsetlin-Med will expose which encoded literals activate each clause and how the votes contribute to the output, while describing this as model transparency rather than a clinical explanation.
+
+\subsection{Sepsis prediction data and clinical boundaries}
+The 2019 PhysioNet/CinC Challenge was designed to study early sepsis prediction using ICU data and a common evaluation setting \parencite{reyna2020}. The associated dataset is a research resource and may have access and credentialing conditions; its documentation and applicable data-use terms will be followed \parencite{physionet2019}. The challenge paper also notes that evaluation and generalization require attention to the prediction task and clinical context. This proposal therefore avoids equating a binary vital-sign threshold or a model output with a sepsis diagnosis.
+
+\subsection{Digital-logic design rationale}
+Boolean expressions map naturally to combinational circuits, while a clocked finite-state machine can sequence input sampling, evaluation, and display updates. A full adder or adder tree can accumulate clause votes; a comparator or equivalent Boolean network can make the final decision. Standard digital-design methods emphasize deriving, minimizing, implementing, and testing such logic rather than assuming a written equation is already a verified circuit \parencite{mano2018}. The project will maintain a software reference model and test-vector set as independent checks on the circuit.
+
+\subsection{Synthesis of the design gap}
+The literature provides foundations for propositional learning, interpretability, clinical prediction datasets, and digital logic design. The project addresses a narrower implementation gap: making the transformation from a fitted model to a small gate-level demonstrator explicit and independently testable. It will document the encoding contract, extracted clauses, vote semantics, Boolean equations, simulation results, and resource estimates as linked artifacts. The intended contribution is not a new clinical prediction method. It is a reproducible classroom study of model-to-circuit translation, including the trade-offs and limits revealed by that translation.
+
+\section{System Requirements and Conceptual Model}
+\subsection{Functional requirements}
+The prototype will be designed around a small set of testable requirements:
+\begin{enumerate}
+  \item Accept a fixed-width vector of binary features in a documented order.
+  \item Evaluate the exported clauses using the exact literal polarity and class polarity obtained from the trained model.
+  \item Aggregate clause votes according to the selected library's documented inference rule, including its tie convention.
+  \item Present a stable class output after a sample-and-evaluate cycle and expose clause-level indicators where the hardware budget allows.
+  \item Provide reset or reinitialization behavior that returns the controller to its defined idle state.
+  \item Match the software reference on all possible inputs of the reduced demonstrator and on additional recorded vectors.
+\end{enumerate}
+
+\subsection{Non-functional requirements}
+The design should be understandable from its schematic and exported equations, reproducible from the recorded software configuration, and small enough for available simulation or breadboard resources. Timing observations must identify whether they are simulated or measured. The implementation should use a single, documented logic supply and avoid connecting the circuit to clinical sensors. The software pipeline should preserve a reproducible patient-level split if real records are used, and it should prevent information from the evaluation partition from influencing preprocessing or model selection.
+
+\subsection{Conceptual data path}
+The input path transforms record measurements into a feature vector \(\mathbf{x}\in\{0,1\}^{n}\). Each feature may contribute a positive literal \(x_i\), a negated literal \(\neg x_i\), or both, depending on the TM implementation. A learned clause is a conjunction of selected literals:
+\[
+C_j(\mathbf{x})=\bigwedge_{\ell\in L_j}\ell(\mathbf{x}).
+\]
+The trained classifier combines clause outputs with class polarity and any implementation-specific weights or thresholds. In a simple unweighted binary model, a signed vote can be written as
+\[
+S(\mathbf{x})=\sum_{j=1}^{m}p_j C_j(\mathbf{x}), \qquad
+\hat{y}(\mathbf{x}) = g\!\left(S(\mathbf{x})\right),
+\]
+where \(p_j\) is the class-polarity sign and \(g\) is the documented decision rule. These expressions describe the conceptual mapping only. The actual export and circuit equations must be derived from the chosen library rather than assumed to follow a generic default.
+
+This separation yields three artifacts that can be checked independently: the feature encoder, the software inference function, and the gate-level implementation. The encoder is checked against boundary and missing-value cases. The inference function is checked against the trained library model. The circuit is checked against the exported software function. Keeping these checks separate helps localize a mismatch instead of treating the complete system as an opaque block.
+
+\section{Proposed Solution and Methodology}
+\subsection{System overview}
+The proposed system has an offline training path and a hardware inference path. In the training path, a Python workflow loads or generates records, encodes selected measurements, trains the TM, evaluates it on held-out data, and exports the selected clauses. In the hardware path, binary feature inputs are sampled, evaluated by the clause network, combined into a vote, and shown on status LEDs or a simple display. Figure~\ref{fig:architecture} summarizes the workflow.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.28in and 0.22in,
+  box/.style={draw=navy,rounded corners=3pt,fill=pale,align=center,
+    minimum width=1.42in,minimum height=0.72in,font=\small},
+  arr/.style={-{Stealth[length=2mm]},thick,draw=teal}
+]
+\node[box] (data) {Research records\\or synthetic vectors};
+\node[box,right=of data] (encode) {Preprocessing\\and binary encoding};
+\node[box,right=of encode] (train) {TM training\\and evaluation};
+\node[box,right=of train] (export) {Clause export\\and Boolean review};
+\node[box,below=0.48in of export] (circuit) {Gate-level circuit\\and controller};
+\node[box,left=of circuit] (verify) {Equivalence and\\hardware tests};
+\node[box,left=of verify] (report) {Metrics, limits,\\and final report};
+\draw[arr] (data)--(encode);
+\draw[arr] (encode)--(train);
+\draw[arr] (train)--(export);
+\draw[arr] (export)--(circuit);
+\draw[arr] (circuit)--(verify);
+\draw[arr] (verify)--(report);
+\end{tikzpicture}
+}
+\caption{Proposed software-to-hardware workflow}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Dataset and binary feature encoding}
+The preferred source is the PhysioNet/Computing in Cardiology Challenge 2019 dataset, subject to the student obtaining any required account, training, and data-use authorization. The project will begin by confirming the dataset version, available fields, label definition, and permitted use. Only a small subset of documented measurements, provisionally heart rate, oxygen saturation, systolic blood pressure, and temperature, will be considered for the physical demonstration. A larger offline feature set will be used only if time and the model-to-circuit scope allow it.
+
+For the first hardware pass, each measurement will be converted into a binary indicator using a documented engineering cutoff. The following candidate encodings are illustrative starting points, to be checked against course supervision and data distributions before use:
+
+Table~\ref{tab:features} summarizes the candidate feature encodings.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Candidate binary inputs for the demonstrator}
+\label{tab:features}
+\begin{tabularx}{\columnwidth}{@{}l c X@{}}
+\toprule
+Measurement & Symbol & Example encoding of 1\\
+\midrule
+Heart rate & \(H\) & Above selected cutoff\\
+Oxygen saturation & \(O\) & Below selected cutoff\\
+Systolic pressure & \(B\) & Below selected cutoff\\
+Temperature & \(T\) & Outside selected bounds\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The thresholds shown in the source draft (for example, heart rate above 100 bpm, oxygen saturation below 92\%, systolic pressure below 90 mmHg, and temperature above 38.3\(^\circ\)C or below 36.0\(^\circ\)C) may be evaluated as engineering cutoffs, but they will not be described as a validated sepsis score. A threshold will be fixed before final test evaluation to prevent tuning against the test data. Both the positive literal \(x_i\) and its complement \(\neg x_i\) may be supplied to the TM encoder when the selected library expects literal inputs. Records with missing values will use an explicit strategy (such as a missingness flag or documented exclusion); a missing measurement will never silently be treated as normal.
+
+If dataset access is not available in time, a synthetic dataset with a disclosed, deterministic rule will be used only to validate the encoding, training pipeline, and circuit. Synthetic demonstration results will be reported separately and will not be presented as evidence of performance on clinical data.
+
+\subsubsection{Data preparation protocol}
+Before model fitting, the selected files will be inventoried and the dataset documentation reviewed. The preparation script will check that expected columns exist, parse numeric values, summarize missingness and plausible ranges, and confirm the label encoding and time index. If a data field uses a different unit or naming convention than expected, that discrepancy will be resolved and recorded before feature conversion. Rows will not be silently dropped because of malformed or absent values; the script will log affected records and apply the declared exclusion or missingness policy.
+
+The feature encoder will be deterministic. Each threshold comparison will be written explicitly, including the treatment of equality at the boundary. The same encoder implementation and feature order will be used in training, test evaluation, generated vector export, and circuit documentation. This prevents disagreement such as training with one ordering of \(H,O,B,T\) and wiring the circuit in another. The encoding specification will be frozen before final evaluation.
+
+\subsection{Training, evaluation, and clause export}
+The data workflow will inspect value ranges, units, missingness, class balance, and label timing. Records will be divided by patient rather than by individual hourly observation to reduce leakage between the development and test sets. The split and random seed will be recorded. Any imputation or data-derived preprocessing parameters will be fitted using the training partition only. Where feasible, the project will use a small validation partition for model-parameter selection, then report final measures once on the held-out test partition.
+
+A TM implementation available in the Python environment will be evaluated for compatibility and reproducibility. The project will record the software version, feature order, clause count, learning parameters, random seed, and training procedure. A simple baseline (such as a fixed threshold rule or a small decision tree) may be included to contextualize results, but the main contribution is the hardware mapping, not a claim that the TM is clinically superior.
+
+The learning target will be defined from the dataset's documented label and prediction task. The proposal does not assume that a single hourly label is interchangeable with a clinical diagnosis or that any selected prediction horizon is clinically actionable. Before training, the project will state whether each example represents a patient-hour, a patient-level summary, or a synthetic vector, and will specify how the label is aligned with that example. The interpretation of the resulting metrics will be limited to that task definition.
+
+Evaluation will include confusion-matrix counts, accuracy, precision, recall/sensitivity, specificity, and F1 score where applicable. Because class imbalance can make accuracy misleading, the class distribution and all class-sensitive measures will be reported. If records are treated as time-to-onset examples, the prediction horizon and labeling convention will be stated explicitly. No performance target will be promised before the experiment.
+
+\subsubsection{Evaluation protocol}
+For binary labels, the report will define true positives (TP), true negatives (TN), false positives (FP), and false negatives (FN) from held-out predictions. Accuracy is \((TP+TN)/(TP+TN+FP+FN)\), precision is \(TP/(TP+FP)\), sensitivity is \(TP/(TP+FN)\), specificity is \(TN/(TN+FP)\), and \(F_1\) is the harmonic mean of precision and sensitivity. A metric whose denominator is zero will be marked undefined rather than replaced by a misleading value. The confusion matrix and class prevalence will accompany summary scores so the reader can interpret model behavior under possible imbalance.
+
+If hourly windows from the same patient are included, partitioning will be performed by patient identifier. All windows from one patient will be assigned to only one partition. The validation partition may be used for model selection, but the test partition will remain untouched until the selected configuration is fixed. Any class balancing will be applied only within the training partition. This protocol is intended to reduce information leakage; it does not eliminate all dataset bias or establish external validity.
+
+After fitting, the selected TM clauses will be exported from the trained model and independently checked against the library's predictions. The export should preserve literal polarity, clause polarity, and vote aggregation. Any Boolean minimization will be accepted only if exhaustive truth-table checking shows functional equivalence over the reduced input space. If the learned model exceeds practical gate capacity, the project will reduce the demonstrator's feature or clause count using a documented selection rule and report the resulting change in software performance; it will not substitute hand-written clauses while claiming they were learned.
+
+\subsection{Circuit architecture}
+The circuit will be implemented in stages:
+\begin{enumerate}
+  \item \textbf{Input and sampling:} Four switches or a Python-to-USB serial test-vector bridge will provide encoded input bits. A clocked register or manual sample control will stabilize the input before evaluation.
+  \item \textbf{Clause network:} Inverters will generate complemented literals where required; AND gates will implement conjunctions. OR logic will combine clauses as specified by the exported model.
+  \item \textbf{Vote and decision:} A small adder network will accumulate the active clause votes. A comparator or equivalent Boolean logic will implement the selected class decision, including any tie rule present in the model.
+  \item \textbf{Control and output:} A Moore finite-state machine will sequence sample, evaluate, and display states. LEDs will indicate the output and, where wiring permits, active clauses; a seven-segment display is optional.
+\end{enumerate}
+
+\subsubsection{Combinational logic realization}
+For each extracted clause, the circuit will first generate any required complemented literals using inverters. The clause's selected literals will then be combined using AND gates. Where the required conjunction has more inputs than a single available gate supports, the expression will be factored into a tree of gates. Clause outputs will be routed to the class-vote network according to the export record. This method keeps the circuit diagram traceable: each gate output can be associated with an intermediate expression in the documented Boolean equation.
+
+The vote width will be determined from the maximum possible vote count rather than guessed. For \(m\) unit-weight clauses contributing to a count, at least \(\lceil\log_2(m+1)\rceil\) bits are required to represent all values from zero through \(m\). If positive and negative votes are counted separately, both paths will use sufficient width before comparison. The selected ICs must match the required operand width and input logic levels. If an integrated full-adder package is inconvenient for adding one-bit clause outputs, a gate-level or simulator-based adder tree may be used, with its construction documented.
+
+\subsubsection{Sequential controller}
+The proposed controller has three logical phases: \textit{sample}, \textit{evaluate}, and \textit{display}. In the sample phase, the input vector is captured and held constant. In the evaluate phase, the combinational clause network and vote decision settle. In the display phase, the result and optional clause indicators are latched for observation until the next sample or a reset request. A Moore-style controller is selected because its visible control outputs depend on the registered state, which makes the timing sequence straightforward to inspect in a digital-logic laboratory.
+
+The FSM will be kept minimal. Its state encoding, next-state equations, reset polarity, and output decode will be included in the final schematic documentation. The design will avoid relying on asynchronous changes to the input switches during evaluation. If the controller is built physically, a debounced manual step or a documented clock source will be used so that switch bounce does not appear to be a classifier error.
+
+The controller will not imply a clinical response sequence. Its display phase is solely a way to make the circuit output observable and stable for a classroom demonstration. Any visual warning label will state that the circuit is an educational prototype and that its output must not be used to guide patient care.
+
+The initial simulation will use Logisim-evolution. Proteus may be used if already available in the laboratory. A breadboard prototype using 74LS-series logic ICs will be attempted only after the schematic and truth-table behavior pass simulation. Device selection will be based on the actual gate fan-in, pinout, supply, and timing specifications in the corresponding manufacturer data sheets \parencite{ti74ls04,ti74ls08,ti74ls32,ti74ls74a,ti74ls83a,ti74ls85}. A microcontroller, if used, will only provide test vectors and will not perform the classifier's inference in place of the proposed logic network.
+
+\subsubsection{Prototype implementation sequence}
+The project will first produce a pure Python reference and exported model description. The logic equations will then be entered into Logisim-evolution, where every output and state transition can be inspected without hardware wiring uncertainty. After passing simulation checks, the circuit will be translated to a breadboard using available ICs, LEDs, resistors, switches, and a regulated supply. A host-side serial bridge is optional and will only stream test vectors. If a hardware component is unavailable, the simulation is the required implementation evidence and the unavailable feature will be marked as a limitation rather than simulated as if physically tested.
+
+\subsection{Verification plan}
+Verification will proceed from the smallest unit to the complete prototype:
+\begin{itemize}
+  \item Check each encoded feature using boundary-value and missing-value test cases.
+  \item Unit-test each exported clause and the vote calculation in Python.
+  \item For a four-input demonstrator, enumerate all \(2^4=16\) binary input combinations and compare the circuit output with the software reference. If the model uses more inputs, enumerate the reduced physical feature space and use additional generated vectors for the full input representation.
+  \item Test controller transitions, reset behavior, and stable output updates.
+  \item Record the simulator's propagation-delay estimate and, if available, measure breadboard timing with laboratory equipment. Clearly distinguish simulated from measured values.
+  \item Compare the physical or simulated hardware outputs against the same vectors used by the software reference and report all mismatches.
+\end{itemize}
+
+This procedure supports a claim of implementation equivalence for tested vectors. It does not by itself establish general clinical validity, safety, or real-world early-warning utility.
+
+\subsubsection{Hardware measurements}
+For the simulator, the report will record the selected simulation settings and the measured or estimated longest input-to-output path. Where a physical prototype is available, propagation will be measured from a defined input transition to the stable output transition using a logic analyzer or oscilloscope, if available. The input pattern, clocking method, supply voltage, instrument settings, and repeated-trial summary will be noted. Breadboard wiring delay, probe loading, and switch bounce can affect measurements; therefore the physical result will be reported as a laboratory observation, not as a guaranteed chip-level timing specification.
+
+Logic resource will be reported as both a gate-level estimate and an IC-package estimate. The count will distinguish inverters, AND gates, OR gates, arithmetic/comparator blocks, and sequential elements. If a library component contains unused gates, the report will distinguish the number of logical gates required from the number of packages selected. Power consumption will not be claimed unless it is directly measured with a defined method.
+
+\subsubsection{Reproducibility and quality control}
+The software workflow will save a machine-readable configuration, the selected feature order, preprocessing summary, split identifiers or reproducible split seed, model parameters, and exported clause listing. Generated test vectors will be stored with expected software outputs. The circuit verification record will identify the simulator version and test coverage; physical measurements, if available, will include dated lab notes. Any manual changes to a Boolean equation after export will be documented and followed by a fresh equivalence test.
+
+\subsubsection{Acceptance criteria}
+The project will be considered technically complete when the selected model and encoder are reproducible from the recorded configuration, the exported model agrees with the original library model on the specified software test vectors, and the simulated circuit agrees with the exported software reference for every input in the reduced physical feature space. The report will also contain the actual clause listing, logic schematic, and an evaluation table with class distribution and measures. A physical prototype is a stretch deliverable; if it is completed, its tests and measurements will be reported separately from simulator results.
+
+No minimum predictive score is guaranteed in advance. If the trained model has weak test performance, that result will be reported faithfully and the hardware validation may continue using the fitted model to study implementation equivalence. If model export or data access fails, the fallback experiment will use synthetic vectors and will be described as a logic and tooling demonstration rather than as evidence of clinical prediction.
+
+\subsection{Ethics, safety, and feasibility}
+The project will not collect identifiable patient data, connect to patient monitors, or provide advice about patient care. The public research dataset will be used only under its stated access conditions. Reports and demonstrations will avoid displaying identifiable records. The project will be labeled a classroom proof of concept and will include a visible notice that outputs are not medical decisions. Clinical thresholds will be treated as input-encoding parameters rather than diagnostic criteria.
+
+The main feasibility risks are dataset access delay, package or model-export limitations, and hardware complexity. The fallback is a synthetic, fully disclosed set of binary vectors for circuit verification; the trained-model extraction can be reduced to a smaller clause set if needed, with the reduction documented. Simulation is the minimum hardware deliverable, while the breadboard remains a stretch goal dependent on component availability and safe laboratory access.
+
+\subsubsection{Threats to validity}
+Several limitations will constrain interpretation. Thresholding continuous variables discards information and makes the chosen cutoffs influential. The available research cohort may not represent other hospitals or patient populations. Label timing and missingness may introduce measurement or documentation bias. Patient-separated splitting reduces one form of leakage but does not remove distribution shift, confounding, or problems in the original labels. A compact, clause-limited model may underfit relative to a larger software model. Finally, a small breadboard experiment cannot establish power efficiency, reliability under clinical operating conditions, or suitability for medical use.
+
+These threats will be addressed through transparent reporting rather than overclaiming. The final document will specify the cohort and split actually used, retain the synthetic-data fallback distinction, publish the encoding and model settings, and describe whether delay was measured in simulation or on hardware. Predictive behavior, model transparency, and circuit equivalence will be presented as separate findings.
+
+\section{Tools and Technologies}
+The planned software and hardware stack is summarized in Table~\ref{tab:tools}.
+\begin{table*}[t]
+\centering
+\small
+\caption{Planned tools and their roles}
+\label{tab:tools}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+Tool or technology & Planned use\\
+\midrule
+Python 3 & Data preparation, training, clause export, and reference inference\\
+NumPy and pandas & Array operations, data inspection, and feature processing\\
+Scikit-learn & Patient-level data splitting, baseline model, and evaluation metrics\\
+TM Python library & Training and extraction of a compact propositional model; exact package/version to be recorded\\
+Matplotlib & Plots for class balance, evaluation, and timing/size comparisons\\
+Logisim-evolution & Schematic construction, combinational/sequential simulation, and exhaustive test vectors\\
+Proteus (optional) & Secondary circuit simulation if licensed and available\\
+74LS-series logic ICs & Gate-level implementation of selected inverter, AND, OR, adder, and comparator functions\\
+Arduino Uno or USB-to-TTL adapter (optional) & Test-vector input only; not classifier inference\\
+Breadboard and laboratory instruments & Physical demonstration and timing observations, if available\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{AI and Programming Concepts}
+\begin{itemize}
+  \item \textbf{Tsetlin automata and propositional learning:} A TM learns selections of input literals and combines selected literals into clauses. The proposal will study the trained clauses rather than inventing them in advance.
+  \item \textbf{Binary feature engineering:} Continuous variables are mapped to Boolean flags with explicit units, cutoffs, feature order, and missing-data behavior.
+  \item \textbf{Explainable model inspection:} Clause-level inspection will show which literals contribute to a model vote. This is a trace of model behavior, not a clinician-validated explanation.
+  \item \textbf{Boolean algebra and minimization:} De Morgan's laws, canonical forms, truth tables, and Karnaugh maps may be used to simplify logic, with exhaustive equivalence tests protecting behavior.
+  \item \textbf{Combinational arithmetic:} Adder and comparator logic will implement a compact clause-voting decision when the fitted model's aggregation requires it.
+  \item \textbf{Sequential logic and Moore FSMs:} Registers and a finite-state controller will coordinate sampling, evaluation, and output display.
+  \item \textbf{Software testing and reproducible evaluation:} Fixed random seeds, patient-separated partitions, unit tests, exhaustive reduced-space checks, and recorded versions will support repeatable results.
+\end{itemize}
+
+\section{Expected Outcomes}
+The expected outcome is a documented software-to-hardware prototype with the following deliverables:
+\begin{enumerate}
+  \item A Python preprocessing and training workflow, accompanied by a record of dataset provenance, feature definitions, model settings, and evaluation split.
+  \item A model report containing the actually learned clauses, relevant test-set measures, and a comparison with the software reference or baseline.
+  \item A gate-level schematic and simulation demonstrating clause evaluation, vote aggregation, and a controlled output.
+  \item An exhaustive equivalence record for the reduced input space, plus additional test vectors for data-level evaluation.
+  \item A concise comparison of gate/IC use and simulated or measured propagation delay, with measurement conditions and limitations stated.
+  \item If laboratory access and time permit, a breadboard prototype with visible status indicators and a short demonstration script.
+\end{enumerate}
+
+Success will be defined as completing and documenting the training-to-circuit workflow and achieving exact agreement between the software reference and reduced hardware implementation on the tested input space. A particular accuracy score, reduction in power, or clinical benefit is not assumed. The final discussion will distinguish model quality on the selected data from implementation correctness in the circuit.
+
+The final presentation will follow the same evidence chain as the report: show the feature mapping, inspect a representative learned clause, trace its Boolean realization through the schematic, and demonstrate output agreement on selected vectors. A short demonstration will include at least one positive output and one negative output, plus a reset or repeat-sample operation. The demonstration examples will be synthetic or de-identified test vectors and will not expose patient records.
+
+\section{Proposed Work Plan}
+The following eight-week schedule is provisional and may be adjusted to course deadlines and dataset access. Table~\ref{tab:schedule} summarizes the planned milestones.
+\begin{table*}[t]
+\centering
+\small
+\caption{Provisional project schedule}
+\label{tab:schedule}
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+Weeks & Activity & Evidence of completion\\
+\midrule
+1 & Confirm scope, dataset access, and feature definitions & Approved project plan and data notes\\
+2 & Inspect data; implement binary encoding and missing-data policy & Preprocessing tests and feature summary\\
+3 & Train an initial TM and a simple baseline & Reproducible training script and validation results\\
+4 & Tune a small model; freeze evaluation protocol & Recorded model configuration and test split\\
+5 & Export clauses; generate truth tables and circuit equations & Clause list and equivalence-checked equations\\
+6 & Build and test the Logisim-evolution circuit & Simulation file and test-vector results\\
+7 & Breadboard implementation and timing observations, if feasible & Photographs or lab notes and measurements\\
+8 & Analyze results, prepare proposal-to-project report and demonstration & Final report, schematic, scripts, and presentation\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Conclusion}
+Tsetlin-Med proposes a project at the intersection of artificial intelligence and digital logic design. Its contribution is a transparent, testable mapping exercise: fit a propositional model, export its actual clauses, implement the required logic, and verify the resulting circuit against software. The sepsis-prediction context provides a motivating research dataset, but the project is explicitly non-clinical and careful about data access, label interpretation, and claims.
+
+The report's central evaluation separates three questions: whether the encoding and model are reproducible, whether the classifier exhibits measurable performance on the stated evaluation split, and whether the circuit matches the model that it is intended to implement. This separation allows a useful engineering result even if the classifier's prediction score is modest. The project will document limitations, keep all clinical claims out of scope, and present simulation and physical measurements as prototype evidence only. A successful outcome is therefore a defensible, reproducible course demonstration, not a medical product or a claim of clinical benefit.
+
+\clearpage
+\printbibliography[title={References}]
+
+\end{document}
